@@ -1,0 +1,16 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">{{ title }}</a>
+    <div class="navbar-nav">
+      <!-- routerLink : navigation sans recharger la page (Single Page Application) -->
+      <!-- routerLinkActive : ajoute une classe CSS quand le lien correspond a la page courante -->
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a>
+      <a class="nav-link" routerLink="/products" routerLinkActive="active">Produits</a>
+      <a class="nav-link" routerLink="/products/new" routerLinkActive="active">Ajouter</a>
+      <a class="nav-link" routerLink="/about" routerLinkActive="active">A propos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- router-outlet : zone ou s'affiche le composant correspondant a l'URL courante -->
+<router-outlet></router-outlet>

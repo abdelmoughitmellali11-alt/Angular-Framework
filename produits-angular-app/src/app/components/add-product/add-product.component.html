@@ -1,0 +1,24 @@
+<div class="container mt-4" style="max-width: 500px;">
+  <h2 class="mb-4">Ajouter un produit</h2>
+
+  <!-- ngSubmit : evenement declenche a la soumission du formulaire -->
+  <form (ngSubmit)="onSubmit()" #productForm="ngForm">
+    <div class="mb-3">
+      <label class="form-label">Nom</label>
+      <input type="text" class="form-control" name="name" [(ngModel)]="name" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Prix</label>
+      <input type="number" class="form-control" name="price" [(ngModel)]="price" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Quantite</label>
+      <input type="number" class="form-control" name="quantity" [(ngModel)]="quantity" required>
+    </div>
+
+    <!-- [disabled] : property binding, desactive le bouton si le formulaire est invalide -->
+    <button type="submit" class="btn btn-primary" [disabled]="!productForm.valid">
+      Ajouter
+    </button>
+  </form>
+</div>

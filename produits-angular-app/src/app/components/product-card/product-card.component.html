@@ -1,0 +1,22 @@
+<!-- Interpolation : {{ }} affiche une valeur du composant dans le template -->
+<div class="card mb-3 shadow-sm" [ngClass]="{'border-danger': !product.inStock}">
+  <div class="card-body">
+    <h5 class="card-title">{{ product.name }}</h5>
+
+    <!-- Pipe integre "currency" + pipe personnalise "etatStock" -->
+    <p class="card-text mb-1">Prix : {{ product.price | currency:'MAD':'symbol':'1.2-2' }}</p>
+    <p class="card-text mb-1">Quantite : {{ product.quantity }}</p>
+
+    <!-- *ngIf : affichage conditionnel selon l'etat du stock -->
+    <span class="badge" [ngClass]="product.inStock ? 'bg-success' : 'bg-danger'">
+      {{ product.quantity | etatStock }}
+    </span>
+
+    <div class="mt-3">
+      <!-- Event Binding : (click) declenche une methode du composant -->
+      <button class="btn btn-outline-danger btn-sm" (click)="onSupprimerClick()">
+        Supprimer
+      </button>
+    </div>
+  </div>
+</div>
